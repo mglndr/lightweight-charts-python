@@ -216,6 +216,8 @@ class SeriesCommon(Pane):
             except ValueError:
                 arg = pd.to_datetime(arg)
         arg = self._interval * (arg.timestamp() // self._interval)+self.offset
+        if self._interval == 604800:
+            arg = arg + 3600*24*4
         return arg
 
     def set(self, df: Optional[pd.DataFrame] = None, format_cols: bool = True):
